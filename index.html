@@ -674,8 +674,25 @@ document.addEventListener('keydown', e => {
 });
 
 // ── FORM SUBMIT ──
-function handleSubmit(e, src) {
+async function handleSubmit(e, src) {
   e.preventDefault();
+  const email = document.getElementById(src + '-email').value;
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: '3b083f98-33ba-46c7-9aaf-c94a1643572d',
+        subject: 'Nuevo interesado en Vialis Club',
+        email: email,
+        fuente: src
+      })
+    });
+    const data = await res.json();
+    console.log('Web3Forms:', data);
+  } catch(err) {
+    console.error('Error:', err);
+  }
   e.target.style.display = 'none';
   document.getElementById('success-' + src).style.display = 'block';
 }
